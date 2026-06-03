@@ -1,0 +1,446 @@
+/* =========================================== */
+/* IMPORT FONTS                                */
+/* =========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+/* =========================================== */
+/* GLOBAL RESET                                */
+/* =========================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  background: #ffffff;
+  color: #222;
+  /* Beri padding-top sebesar tinggi navbar agar konten tidak tertutup */
+  padding-top: 60px;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+/* =========================================== */
+/* HERO SECTION                                */
+/* =========================================== */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: slideshow 25s infinite;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.76) 50%);
+  z-index: 1;
+}
+
+@keyframes slideshow {
+  0%,   20%    { background-image: url('assetLandingPage/HomePage1.png'); }
+  20.01%, 40%  { background-image: url('assetLandingPage/HomePage2.png'); }
+  40.01%, 60%  { background-image: url('assetLandingPage/HomePage3.png'); }
+  60.01%, 80%  { background-image: url('assetLandingPage/HomePage4.png'); }
+  80.01%, 100% { background-image: url('assetLandingPage/HomePage5.png'); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-left: auto;
+  margin-top: 150px;
+  padding: 2rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: #ebd7c1;
+  margin: 0;
+}
+
+.hero p {
+  margin-top: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.btn-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.75em 1.5em;
+  background-color: #A31D1D;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-explore svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.btn-explore:hover {
+  background-color: #5a1d1d;
+}
+
+/* =========================================== */
+/* INFO SECTIONS                               */
+/* =========================================== */
+.info-section {
+  padding: 10px;
+  position: relative;
+}
+
+.info-section:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.info-section:nth-child(even) {
+  background-color: #6D2323;
+}
+
+.info-section .container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  min-height: 600px;
+}
+
+/* Gambar info */
+.info-image {
+  width: 600px;
+  height: 430px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0 0 100px 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: absolute;
+  left: 63px;
+  top: 73px;
+  z-index: 2;
+}
+
+.info-section:nth-child(even) .info-image {
+  border-radius: 0 0 0 100px;
+  left: auto;
+  right: 63px;
+}
+
+/* Shape background info */
+.info-shape {
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 100%);
+  border-radius: 15px;
+  padding: 40px;
+  color: #000000;
+  width: 100%;
+  max-width: 1210px;
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  margin-top: 145px;
+  display: block;
+  min-height: 450px;
+}
+
+.info-section:nth-child(even) .info-shape {
+  background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0) 100%);
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Konten teks info */
+.info-content {
+  padding: 0;
+  box-sizing: border-box;
+  position: absolute;
+  top: 35px;
+  left: calc(600px + 20px);
+  right: 40px;
+}
+
+.info-content.right {
+  left: 20px;
+  right: calc(600px + 20px);
+}
+
+.info-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #A31D1D;
+  margin: 0 0 20px 0;
+}
+
+.info-section:nth-child(even) .info-content h1 {
+  color: #EBD7C1;
+}
+
+.info-content p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #000000;
+}
+
+.info-section:nth-child(even) .info-content p {
+  color: #ffffff;
+}
+
+/* Tombol navigasi info */
+.info-content .btn-rumah,
+.info-content .btn-tarian,
+.info-content .btn-pakaian,
+.info-content .btn-makanan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #A31D1D;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.info-content .btn-rumah:hover,
+.info-content .btn-tarian:hover,
+.info-content .btn-pakaian:hover,
+.info-content .btn-makanan:hover {
+  background-color: #5a1d1d;
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* =========================================== */
+/* ANIMASI SCROLL                              */
+/* =========================================== */
+
+/* Fade in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide up */
+.slide-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scale in untuk gambar */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Bounce untuk tombol */
+.bounce {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.bounce.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bounce.visible:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* =========================================== */
+/* RESPONSIVE - TABLET (max 920px)             */
+/* =========================================== */
+@media (max-width: 920px) {
+  .info-section .container {
+    padding: 0 50px;
+  }
+
+  .info-image {
+    width: 500px;
+    height: 380px;
+  }
+
+  .info-content {
+    left: calc(500px + 20px);
+  }
+
+  .info-content.right {
+    right: calc(500px + 20px);
+  }
+}
+
+/* =========================================== */
+/* RESPONSIVE - MOBILE (max 768px)             */
+/* =========================================== */
+@media (max-width: 768px) {
+  body {
+    padding-top: 60px;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .info-section .container {
+    flex-direction: column;
+    align-items: center;
+    min-height: auto;
+    padding: 0 20px;
+  }
+
+  .info-image {
+    position: static;
+    width: 100%;
+    max-width: 650px;
+    height: 300px;
+    margin-bottom: 20px;
+    border-radius: 0 0 50px 50px;
+  }
+
+  .info-section:nth-child(even) .info-image {
+    border-radius: 0 0 50px 50px;
+    left: auto;
+    right: auto;
+  }
+
+  .info-shape {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 30px;
+    min-height: auto;
+  }
+
+  .info-content {
+    position: static;
+    max-width: 100%;
+    padding: 0;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .info-content.right {
+    left: auto;
+    right: auto;
+  }
+
+  .info-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .info-content p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================== */
+/* RESPONSIVE - SMALL MOBILE (max 480px)       */
+/* =========================================== */
+@media (max-width: 480px) {
+  body {
+    padding-top: 46px;
+  }
+
+  .hero-content {
+    padding: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero p {
+    font-size: 0.85rem;
+  }
+
+  .btn-explore {
+    padding: 0.6em 1.2em;
+    font-size: 0.9rem;
+  }
+
+  .info-image {
+    max-width: 100%;
+    height: 250px;
+  }
+
+  .info-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .info-content p {
+    font-size: 0.85rem;
+  }
+}
